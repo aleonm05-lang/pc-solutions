@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pc Solutions | Tu equipo, cuidado antes de que falle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDEFF2;
+    --paper-2:#E2E6EA;
+    --ink:#161C27;
+    --ink-soft:#4C5563;
+    --line:#C7CDD5;
+    --line-soft:#D8DCE1;
+    --amber:#D98A2B;
+    --amber-deep:#8C560F;
+    --teal:#2F6F6B;
+    --teal-deep:#1D4644;
+    --red:#C0503F;
+    --white:#FFFFFF;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    margin:0;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 24px;
+    border-radius:6px;
+    font-weight:600;
+    font-size:15px;
+    text-decoration:none;
+    cursor:pointer;
+    border:1.5px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--amber);color:#241300;}
+  .btn-primary:hover{background:#C67D22;}
+  .btn-ghost{background:transparent;border-color:var(--ink);color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:.09em;
+    color:var(--teal-deep);
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(237,239,242,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1120px;margin:0 auto;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;
+  }
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;font-weight:500;}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{display:flex;gap:12px;align-items:center;}
+  @media(max-width:820px){.nav-links{display:none;}}
+
+  /* HERO */
+  .hero{padding:76px 0 60px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .hero h1{font-size:46px;line-height:1.08;margin:18px 0 20px;}
+  @media(max-width:600px){.hero h1{font-size:32px;}}
+  .hero p.lead{font-size:17.5px;color:var(--ink-soft);max-width:480px;margin-bottom:30px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+  .hero-note{font-size:13px;color:var(--ink-soft);}
+
+  /* NETWORK VISUAL */
+  .netcard{
+    background:var(--white);
+    border:1px solid var(--line-soft);
+    border-radius:14px;
+    padding:22px 22px 18px;
+  }
+  .netcard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .netcard-title{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+  .netcard-status{display:flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--teal-deep);}
+  .netcard-status .live-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  #netsvg{width:100%;height:auto;display:block;}
+  .netlog{
+    margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft);
+    font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);
+    min-height:38px;
+  }
+  .netlog b{color:var(--ink);font-weight:500;}
+
+  section{padding:70px 0;}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:32px;margin-top:10px;}
+  @media(max-width:600px){.section-head h2{font-size:26px;}}
+  .section-head p{color:var(--ink-soft);font-size:16px;margin-top:12px;}
+
+  /* PROBLEM / SOLUTION */
+  .compare{background:var(--paper-2);}
+  .compare-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;}
+  @media(max-width:820px){.compare-grid{grid-template-columns:1fr;}}
+  .compare-row{display:contents;}
+  .cell{background:var(--white);padding:26px 24px;}
+  .cell.without{background:#F6EDE9;}
+  .cell.with{background:#EAF2F0;}
+  .cell .tag{font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:block;}
+  .cell.without .tag{color:var(--red);}
+  .cell.with .tag{color:var(--teal-deep);}
+  .cell p{margin:0;font-size:15px;color:var(--ink);}
+
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+  @media(max-width:900px){.steps{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr;}}
+  .step{border-top:2px solid var(--ink);padding-top:16px;}
+  .step .num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber-deep);}
+  .step h3{font-size:17px;margin:10px 0 8px;}
+  .step p{font-size:14.5px;color:var(--ink-soft);margin:0;}
+
+  /* DASHBOARD MOCKUP */
+  .dash{
+    background:var(--white);border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;
+  }
+  .dash-top{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 20px;border-bottom:1px solid var(--line-soft);
+    background:var(--paper-2);
+  }
+  .dash-tabs{display:flex;gap:20px;font-size:13.5px;color:var(--ink-soft);font-weight:500;}
+  .dash-tabs span.active{color:var(--ink);border-bottom:2px solid var(--amber);padding-bottom:4px;}
+  .dash-body{padding:22px 20px;}
+  .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+  @media(max-width:700px){.dash-stats{grid-template-columns:1fr 1fr;}}
+  .stat{background:var(--paper);border-radius:8px;padding:14px 16px;}
+  .stat .label{font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+  .stat .val{font-size:23px;font-family:'Space Grotesk',sans-serif;font-weight:600;margin-top:4px;}
+  .stat .val.ok{color:var(--teal-deep);}
+  .stat .val.warn{color:var(--amber-deep);}
+  .dash-cols{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;}
+  @media(max-width:700px){.dash-cols{grid-template-columns:1fr;}}
+  .dash-panel h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;margin:0 0 12px;font-weight:500;}
+  .equipo-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:14px;}
+  .equipo-row:last-child{border-bottom:none;}
+  .equipo-name{display:flex;align-items:center;gap:10px;}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+  .dot.g{background:var(--teal);}
+  .dot.a{background:var(--amber);}
+  .dot.r{background:var(--red);}
+  .equipo-note{color:var(--ink-soft);font-size:12.5px;font-family:'IBM Plex Mono',monospace;}
+  .wa-msg{background:var(--paper);border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;}
+  .wa-msg .who{font-weight:600;font-size:12.5px;margin-bottom:3px;}
+  .wa-msg .who.ia{color:var(--teal-deep);}
+
+  /* PLANS */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:900px){.plans{grid-template-columns:1fr;}}
+  .plan{
+    background:var(--white);border:1px solid var(--line-soft);border-radius:14px;
+    padding:28px 26px;display:flex;flex-direction:column;
+  }
+  .plan.featured{border:2px solid var(--amber);position:relative;}
+  .plan-badge{
+    position:absolute;top:-13px;left:26px;
+    background:var(--amber);color:#241300;
+    font-size:11.5px;font-weight:600;padding:4px 12px;border-radius:20px;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .plan-name{font-family:'IBM Plex Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);}
+  .plan-title{font-size:22px;margin:8px 0 4px;}
+  .plan-price{display:flex;align-items:baseline;gap:6px;margin:14px 0 4px;}
+  .plan-price .amount{font-size:34px;font-weight:700;font-family:'Space Grotesk',sans-serif;}
+  .plan-price .period{font-size:14px;color:var(--ink-soft);}
+  .plan-for{font-size:13.5px;color:var(--ink-soft);margin-bottom:20px;}
+  .plan ul{list-style:none;padding:0;margin:0 0 24px;flex-grow:1;}
+  .plan li{
+    font-size:14.5px;padding:8px 0;border-top:1px solid var(--line-soft);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .plan li:first-child{border-top:none;}
+  .plan li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);margin-top:7px;flex-shrink:0;}
+
+  /* FAQ */
+  .faq-item{border-top:1px solid var(--line-soft);padding:20px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--line-soft);}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:500;font-size:16px;}
+  .faq-q .plus{font-family:'IBM Plex Mono',monospace;font-size:20px;color:var(--ink-soft);transition:transform .2s;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;font-size:15px;color:var(--ink-soft);}
+  .faq-item.open .faq-a{max-height:200px;padding-top:12px;}
+
+  /* CTA FOOTER */
+  .cta-band{
+    background:var(--ink);color:var(--paper);text-align:center;border-radius:16px;
+    padding:56px 30px;margin:0 24px;
+  }
+  .cta-band h2{color:var(--paper);font-size:30px;max-width:640px;margin:0 auto 10px;}
+  .cta-band p{color:#B7BEC9;margin-bottom:26px;}
+  .cta-band .btn-primary{background:var(--amber);}
+
+  footer{padding:50px 0 30px;}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;border-top:1px solid var(--line-soft);padding-top:30px;}
+  .foot-brand p{color:var(--ink-soft);font-size:13.5px;max-width:280px;margin-top:8px;}
+  .foot-cols{display:flex;gap:60px;flex-wrap:wrap;}
+  .foot-col h5{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;margin:0 0 12px;font-weight:500;}
+  .foot-col a{display:block;font-size:14px;text-decoration:none;color:var(--ink);margin-bottom:8px;}
+  .foot-bottom{margin-top:36px;font-size:12.5px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span>Pc Solutions</div>
+    <div class="nav-links">
+      <a href="#servicio">Servicio</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#planes">Planes</a>
+      <a href="#faq">Preguntas</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="https://wa.me/526621078128?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Pc%20Solutions" target="_blank">Hablar por WhatsApp</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Para negocios, oficinas y hogares</span>
+      <h1>Tu equipo se revisa solo, antes de que se descomponga.</h1>
+      <p class="lead">Pc Solutions monitorea tus computadoras, red e impresoras todos los días. Si algo empieza a fallar, te avisamos por WhatsApp y agendamos la visita — normalmente antes de que tú lo notes.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#planes">Ver planes desde $299/mes</a>
+        <a class="btn btn-ghost" href="https://wa.me/526621078128?text=Hola%2C%20quiero%20una%20revisi%C3%B3n%20gratuita" target="_blank">Diagnóstico gratis</a>
+      </div>
+      <p class="hero-note">Sin permanencia forzosa. Cancela cuando quieras.</p>
+    </div>
+    <div class="netcard">
+      <div class="netcard-top">
+        <span class="netcard-title">Monitoreo en vivo</span>
+        <span class="netcard-status"><span class="live-dot"></span>Escaneando</span>
+      </div>
+      <svg id="netsvg" viewBox="0 0 460 260" xmlns="http://www.w3.org/2000/svg">
+        <line x1="230" y1="130" x2="90" y2="55" stroke="#C7CDD5" stroke-width="1.5"/>
+        <line x1="230" y1="130" x2="370" y2="55" stroke="#C7CDD5" stroke-width="1.5"/>
+        <line x1="230" y1="130" x2="90" y2="205" stroke="#C7CDD5" stroke-width="1.5"/>
+        <line x1="230" y1="130" x2="370" y2="205" stroke="#C7CDD5" stroke-width="1.5"/>
+        <circle cx="230" cy="130" r="26" fill="#1D4644"/>
+        <text x="230" y="134" text-anchor="middle" fill="#EDEFF2" font-family="IBM Plex Mono" font-size="10">RED</text>
+        <g id="node-pc1">
+          <circle cx="90" cy="55" r="20" fill="#2F6F6B"/>
+          <text x="90" y="59" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="9">PC-1</text>
+        </g>
+        <g id="node-pc2">
+          <circle cx="370" cy="55" r="20" fill="#2F6F6B"/>
+          <text x="370" y="59" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="9">PC-2</text>
+        </g>
+        <g id="node-imp">
+          <circle cx="90" cy="205" r="20" fill="#2F6F6B"/>
+          <text x="90" y="209" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="8">IMPR</text>
+        </g>
+        <g id="node-nas">
+          <circle cx="370" cy="205" r="20" fill="#2F6F6B"/>
+          <text x="370" y="209" text-anchor="middle" fill="#fff" font-family="IBM Plex Mono" font-size="8">NAS</text>
+        </g>
+      </svg>
+      <div class="netlog" id="netlog"><b>10:41 pm —</b> Todos los equipos operando con normalidad.</div>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="servicio">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">El cambio</span>
+      <h2>El primero que detecta el problema, es el que lo resuelve.</h2>
+      <p>Así cambia el día a día de tu negocio o tu casa con un servicio que revisa tus equipos todos los días, no solo cuando ya no prenden.</p>
+    </div>
+    <div class="compare-grid">
+      <div class="cell without">
+        <span class="tag">Sin Pc Solutions</span>
+        <p>El disco duro empieza a fallar en silencio. Un día se pierde la información del negocio y ahí te enteras.</p>
+      </div>
+      <div class="cell with">
+        <span class="tag">Con Pc Solutions</span>
+        <p>El monitoreo detecta el desgaste, te avisamos por WhatsApp y agendamos el respaldo antes de que se pierda nada.</p>
+      </div>
+      <div class="cell without">
+        <span class="tag">Sin Pc Solutions</span>
+        <p>La impresora de la oficina se atasca a media mañana y nadie sabe a quién llamarle ni cuándo llegan.</p>
+      </div>
+      <div class="cell with">
+        <span class="tag">Con Pc Solutions</span>
+        <p>Escribes por WhatsApp, la IA levanta el ticket y confirma un horario de visita el mismo día.</p>
+      </div>
+      <div class="cell without">
+        <span class="tag">Sin Pc Solutions</span>
+        <p>La computadora lleva meses lenta. Nadie revisa hasta que deja de prender por completo.</p>
+      </div>
+      <div class="cell with">
+        <span class="tag">Con Pc Solutions</span>
+        <p>Mantenimiento preventivo programado según tu plan. Se revisa antes de que se convierta en una falla grande.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>Empiezas en un día. Pc Solutions trabaja desde la primera conexión.</h2>
+      <p>Cuatro pasos, sin necesidad de que tú entiendas de tecnología.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Conectamos tus equipos</h3>
+        <p>Instalamos un programa ligero en cada PC, impresora o servidor. Toma minutos y no interrumpe tu trabajo.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Monitoreo automático 24/7</h3>
+        <p>Revisamos disco, temperatura, respaldo y red todos los días. Si algo se sale de rango, se genera una alerta.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Te avisamos por WhatsApp</h3>
+        <p>Nuestro asistente te explica el problema en palabras simples y te propone horario para resolverlo.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3>Resolvemos o visitamos</h3>
+        <p>Muchas fallas se resuelven en remoto. Si se necesita, llegamos con la visita ya agendada y el diagnóstico listo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Panel</span>
+      <h2>Todos tus equipos, en una sola pantalla.</h2>
+      <p>Tu papá o quien administre la cuenta ve el estado de cada equipo, cada ticket y cada visita programada, sin ser experto en tecnología.</p>
+    </div>
+    <div class="dash">
+      <div class="dash-top">
+        <div class="dash-tabs">
+          <span class="active">Inicio</span>
+          <span>Equipos</span>
+          <span>Tickets</span>
+          <span>Visitas</span>
+          <span>Reportes</span>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-stats">
+          <div class="stat"><div class="label">Equipos monitoreados</div><div class="val">14</div></div>
+          <div class="stat"><div class="label">Alertas resueltas</div><div class="val ok">9</div></div>
+          <div class="stat"><div class="label">Requieren atención</div><div class="val warn">2</div></div>
+          <div class="stat"><div class="label">Visitas esta semana</div><div class="val">3</div></div>
+        </div>
+        <div class="dash-cols">
+          <div class="dash-panel">
+            <h4>Estado de equipos</h4>
+            <div class="equipo-row">
+              <div class="equipo-name"><span class="dot g"></span>PC recepción</div>
+              <div class="equipo-note">estable</div>
+            </div>
+            <div class="equipo-row">
+              <div class="equipo-name"><span class="dot a"></span>Disco NAS — oficina</div>
+              <div class="equipo-note">desgaste 78%</div>
+            </div>
+            <div class="equipo-row">
+              <div class="equipo-name"><span class="dot g"></span>Impresora piso 1</div>
+              <div class="equipo-note">estable</div>
+            </div>
+            <div class="equipo-row">
+              <div class="equipo-name"><span class="dot r"></span>Router principal</div>
+              <div class="equipo-note">reinicio detectado</div>
+            </div>
+          </div>
+          <div class="dash-panel">
+            <h4>WhatsApp con IA</h4>
+            <div class="wa-msg"><div class="who ia">Pc Solutions IA</div>El disco de tu NAS muestra desgaste. Te propongo revisarlo el jueves 10am.</div>
+            <div class="wa-msg"><div class="who">Cliente</div>Sí, está bien el jueves.</div>
+            <div class="wa-msg"><div class="who ia">Pc Solutions IA</div>Visita confirmada. Te llega recordatorio un día antes.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Planes</span>
+      <h2>Precios claros, en pesos.</h2>
+      <p>Sin letras chiquitas. Cambia o cancela tu plan cuando lo necesites.</p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <span class="plan-name">Para casa</span>
+        <h3 class="plan-title">Hogar</h3>
+        <div class="plan-price"><span class="amount">$299</span><span class="period">MXN/mes</span></div>
+        <p class="plan-for">1 a 2 equipos por hogar</p>
+        <ul>
+          <li>Monitoreo básico de salud del equipo</li>
+          <li>Soporte remoto ilimitado</li>
+          <li>1 visita preventiva al año</li>
+          <li>WhatsApp con IA para agendar</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/526621078128?text=Quiero%20el%20plan%20Hogar" target="_blank">Elegir plan</a>
+      </div>
+      <div class="plan featured">
+        <span class="plan-badge">Más popular</span>
+        <span class="plan-name">Para pymes</span>
+        <h3 class="plan-title">Negocio</h3>
+        <div class="plan-price"><span class="amount">$1,490</span><span class="period">MXN/mes</span></div>
+        <p class="plan-for">Hasta 5 equipos · $99/mes por equipo extra</p>
+        <ul>
+          <li>Monitoreo 24/7 con alertas automáticas</li>
+          <li>Respaldo de información supervisado</li>
+          <li>Mantenimiento preventivo trimestral</li>
+          <li>Soporte remoto ilimitado</li>
+          <li>Respuesta prioritaria</li>
+          <li>WhatsApp con IA para tickets y visitas</li>
+        </ul>
+        <a class="btn btn-primary" href="https://wa.me/526621078128?text=Quiero%20el%20plan%20Negocio" target="_blank">Elegir plan</a>
+      </div>
+      <div class="plan">
+        <span class="plan-name">Para empresas</span>
+        <h3 class="plan-title">Empresarial</h3>
+        <div class="plan-price"><span class="amount">Desde $2,990</span><span class="period">MXN/mes</span></div>
+        <p class="plan-for">Redes, impresoras y servidor incluidos</p>
+        <ul>
+          <li>Todo lo de plan Negocio</li>
+          <li>Monitoreo de red e impresoras</li>
+          <li>Mantenimiento preventivo mensual</li>
+          <li>Respaldo automatizado programado</li>
+          <li>Soporte en sitio prioritario</li>
+          <li>Reportes mensuales para gerencia</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/526621078128?text=Quiero%20cotizar%20el%20plan%20Empresarial" target="_blank">Cotizar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:760px;">
+    <div class="section-head" style="max-width:100%;">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Lo que preguntan antes de contratar.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q"><span>¿Cómo instalan el monitoreo en mis equipos?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Un técnico instala un programa ligero de forma remota o presencial. No interrumpe tu trabajo ni ocupa recursos notables del equipo.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>¿Qué pasa si mi problema no se puede resolver a distancia?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>El asistente de WhatsApp agenda una visita presencial en el horario que definas. Llega el técnico con el diagnóstico ya identificado.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>¿Puedo cancelar cuando quiera?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>Sí, no hay permanencia forzosa. Puedes cancelar tu suscripción mensual en cualquier momento.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>¿Mis datos e información están protegidos?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>El monitoreo solo reporta el estado de salud del equipo, nunca el contenido de tus archivos. El respaldo se maneja con acceso restringido.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>¿Necesito varios equipos para contratar?</span><span class="plus">+</span></div>
+        <div class="faq-a"><p>No. El plan Hogar está pensado para 1 o 2 equipos, ideal para uso personal o familiar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cta-band">
+    <h2>Tu próxima falla de equipo puede detectarse hoy, no cuando ya truene.</h2>
+    <p>Activa el monitoreo y deja que Pc Solutions te avise antes de que el problema crezca.</p>
+    <a class="btn btn-primary" href="https://wa.me/526621078128?text=Quiero%20activar%20el%20monitoreo%20de%20Pc%20Solutions" target="_blank">Hablar por WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="dot"></span>Pc Solutions</div>
+        <p>Monitoreo automático y soporte de computadoras, redes e impresoras, con suscripción mensual.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Servicio</h5>
+          <a href="#servicio">Cómo funciona</a>
+          <a href="#planes">Planes</a>
+          <a href="#faq">Preguntas</a>
+        </div>
+        <div class="foot-col">
+          <h5>Contacto</h5>
+          <a href="https://wa.me/526621078128" target="_blank">WhatsApp</a>
+          <a href="mailto:gerencia@pcsolutionshmo.com">gerencia@pcsolutionshmo.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">Pc Solutions © 2026</div>
+  </div>
+</footer>
+
+<script>
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    item.querySelector('.faq-q').addEventListener('click',()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Network status simulation
+  const messages = [
+    {t:"10:42 pm", m:"Todos los equipos operando con normalidad."},
+    {t:"10:58 pm", m:"<b>PC-2:</b> temperatura ligeramente elevada, en observación."},
+    {t:"11:15 pm", m:"<b>NAS:</b> desgaste de disco detectado. Se generó una alerta."},
+    {t:"11:16 pm", m:"<b>Alerta enviada</b> por WhatsApp al administrador."},
+    {t:"11:30 pm", m:"Visita de revisión propuesta para mañana 10:00 am."},
+  ];
+  let i = 0;
+  const log = document.getElementById('netlog');
+  const nodes = ["node-pc1","node-pc2","node-imp","node-nas"];
+  function tick(){
+    i = (i+1) % messages.length;
+    const entry = messages[i];
+    log.innerHTML = "<b>"+entry.t+" —</b> " + entry.m;
+    nodes.forEach(id=>{
+      const circle = document.querySelector('#'+id+' circle');
+      circle.setAttribute('fill', '#2F6F6B');
+    });
+    if(i===2 || i===3){
+      const circle = document.querySelector('#node-nas circle');
+      circle.setAttribute('fill', '#D98A2B');
+    }
+  }
+  setInterval(tick, 3200);
+</script>
+
+</body>
+</html>
